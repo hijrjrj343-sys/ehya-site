@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معرض الصور - إحياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700;900&family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gallery-item.large { grid-column: span 2; grid-row: span 1; }
+    .gallery-item.tall { grid-row: span 2; }
+    .lightbox {
+      position: fixed; inset: 0;
+      background: rgba(13,40,24,0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+      padding: 2rem;
+      cursor: pointer;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox-content {
+      font-size: 8rem;
+      text-align: center;
+      transform: scale(0.5);
+      transition: transform 0.4s ease;
+    }
+    .lightbox.open .lightbox-content { transform: scale(1); }
+    .lightbox-label {
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      font-family: 'Amiri', serif;
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <a href="index.html" class="logo"><img src="assets/logo.png" alt="إحياء" class="logo-img"></a>
+  <nav id="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">عن الفريق</a>
+    <a href="competitions.html">المسابقات</a>
+    <a href="events.html">الفعاليات</a>
+    <a href="courses.html">الدورات</a>
+    <a href="gallery.html" class="active">المعرض</a>
+    <a href="faq.html">الأسئلة</a>
+    <a href="contact.html">اتصل بنا</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> / المعرض</div>
+    <h1>معرض الصور</h1>
+    <p>لقطات من فعاليات وأنشطة فريق إحياء</p>
+  </div>
+</section>
+
+<section class="gallery" style="background:var(--bg-pattern)">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>ألبوم الفعاليات</h2>
+      <div class="line"></div>
+      <p>صور من رحلتنا في نشر الخير والعلم</p>
+    </div>
+    <div class="gallery-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+      <div class="gallery-item large reveal" onclick="openLightbox('مسابقة القرآن الكريم')">
+        <img src="assets/gallery-quran.jpg" alt="مسابقة القرآن الكريم" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <div class="overlay">مسابقة القرآن الكريم</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('ملتقى الشباب الأسبوعي')">
+        <img src="assets/gallery-meeting.jpg" alt="ملتقى الشباب" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <div class="overlay">ملتقى الشباب</div>
+      </div>
+      <div class="gallery-item tall reveal reveal-delay-2" onclick="openLightbox('مخيم إحياء الشبابي')">
+        <img src="assets/gallery-camp.jpg" alt="مخيم إحياء" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <div class="overlay">مخيم إحياء</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('الدورات الصيفية')">
+        <img src="assets/gallery-courses.jpg" alt="الدورات الصيفية" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <div class="overlay">الدورات الصيفية</div>
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox('ليالي رمضان')">
+        <img src="assets/gallery-ramadan.jpg" alt="ليالي رمضان" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <div class="overlay">ليالي رمضان</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('حفل توزيع الجوائز')">
+        <img src="assets/gallery-awards.jpg" alt="حفل الجوائز" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <div class="overlay">حفل الجوائز</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('دورة التربية الإيمانية')">
+        <img src="assets/gallery-iman.jpg" alt="دورة التربية الإيمانية" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <div class="overlay">دورة التربية الإيمانية</div>
+      </div>
+      <div class="gallery-item reveal" onclick="openLightbox('اليوم الرياضي')">
+        <img src="assets/gallery-sports.jpg" alt="اليوم الرياضي" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <div class="overlay">اليوم الرياضي</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('نادي الكتاب الإسلامي')">
+        <img src="assets/gallery-bookclub.jpg" alt="نادي الكتاب" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <div class="overlay">نادي الكتاب</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--white)">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>فيديو تعريفي</h2>
+      <div class="line"></div>
+      <p>تعرف على فريق إحياء في دقيقتين</p>
+    </div>
+    <div style="max-width:700px;margin:0 auto;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--primary),var(--dark));padding:6rem 2rem;text-align:center" class="reveal">
+      <div style="font-size:5rem;color:var(--gold);margin-bottom:1rem">▶️</div>
+      <h3 style="font-family:'Amiri',serif;color:var(--gold);font-size:1.5rem">فيديو تعريفي عن الفريق</h3>
+      <p style="color:rgba(255,255,255,0.6);margin-top:0.5rem">قريباً - نعمل على إنتاج فيديو تعريفي شامل</p>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div style="text-align:center">
+    <div class="lightbox-content" id="lightboxContent">📖</div>
+    <div class="lightbox-label" id="lightboxLabel">مسابقة القرآن الكريم</div>
+    <div style="color:rgba(255,255,255,0.4);margin-top:1rem;font-size:0.9rem">اضغط في أي مكان للإغلاق</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>إحياء</h4>
+      <p>فريق إسلامي دعوي تطوعي يسعى لنشر العلم النافع وبناء جيل واعٍ.</p>
+      <div class="social">
+        <a href="#">واتس</a>
+        <a href="#">تويتر</a>
+        <a href="#">انستا</a>
+        <a href="#">تليجرام</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن الفريق</a>
+        <a href="competitions.html">المسابقات</a>
+        <a href="events.html">الفعاليات</a>
+        <a href="courses.html">الدورات</a>
+        <a href="gallery.html">المعرض</a>
+        <a href="faq.html">الأسئلة</a>
+        <a href="contact.html">اتصل بنا</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>معلومات الاتصال</h4>
+      <p>📍 شارع السلام، بجانب المسجد الكبير</p>
+      <p>📞 +٩٦٦ ٥٥٥ ١٢٣ ٤٥٦</p>
+      <p>✉️ info@ehya-team.com</p>
+      <p>🕐 ٩:٠٠ ص - ٩:٠٠ م</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ٢٠٢٦ فريق إحياء. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop">↑</button>
+
+<script src="js/main.js"></script>
+<script>
+  function openLightbox(label) {
+    document.getElementById('lightboxContent').textContent = '🖼️';
+    document.getElementById('lightboxLabel').textContent = label;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "ehya-site",
+  "version": "1.0.0",
+  "description": "موقع فريق إحياء الإسلامي - المسابقات والفعاليات والدورات الصيفية",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["islamic", "website", "team", "competitions", "courses"],
+  "license": "MIT"
+}

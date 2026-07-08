@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اتصل بنا - إحياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700;900&family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .contact-page { background: var(--bg-pattern); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .contact-card {
+      background: var(--white); border-radius: var(--radius); padding: 2rem;
+      box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.04);
+      text-align: center; transition: var(--transition);
+    }
+    .contact-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .contact-card .icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .contact-card h3 { color: var(--primary); font-family: 'Amiri', serif; }
+    .contact-card p { color: #555; margin-top: 0.3rem; }
+    .contact-card a { color: var(--gold-dark); font-weight: 600; }
+    .contact-details { background: var(--white); }
+    .contact-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-details-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <a href="index.html" class="logo"><img src="assets/logo.png" alt="إحياء" class="logo-img"></a>
+  <nav id="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">عن الفريق</a>
+    <a href="competitions.html">المسابقات</a>
+    <a href="events.html">الفعاليات</a>
+    <a href="courses.html">الدورات</a>
+    <a href="gallery.html">المعرض</a>
+    <a href="faq.html">الأسئلة</a>
+    <a href="contact.html" class="active">اتصل بنا</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> / اتصل بنا</div>
+    <h1>تواصل معنا</h1>
+    <p>نسعد بتواصلكم واستفساراتكم في أي وقت</p>
+  </div>
+</section>
+
+<section class="contact-page">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>طرق التواصل</h2>
+      <div class="line"></div>
+      <p>اختر الطريقة الأنسب لك</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="icon">📞</div>
+        <h3>اتصال هاتفي</h3>
+        <p>+٩٦٦ ٥٥٥ ١٢٣ ٤٥٦</p>
+        <p style="font-size:0.85rem;color:#888">أيام العمل: ٩:٠٠ ص - ٩:٠٠ م</p>
+      </div>
+      <div class="contact-card reveal reveal-delay-1">
+        <div class="icon">✉️</div>
+        <h3>البريد الإلكتروني</h3>
+        <p><a href="mailto:info@ehya-team.com">info@ehya-team.com</a></p>
+        <p style="font-size:0.85rem;color:#888">نرد خلال ٢٤ ساعة</p>
+      </div>
+      <div class="contact-card reveal reveal-delay-2">
+        <div class="icon">📍</div>
+        <h3>الزيارة المباشرة</h3>
+        <p>شارع السلام، بجانب المسجد الكبير</p>
+        <p style="font-size:0.85rem;color:#888">المركز الثقافي - الطابق الثاني</p>
+      </div>
+      <div class="contact-card reveal reveal-delay-3">
+        <div class="icon">💬</div>
+        <h3>واتساب</h3>
+        <p><a href="#">+٩٦٦ ٥٥٥ ١٢٣ ٤٥٦</a></p>
+        <p style="font-size:0.85rem;color:#888">أسرع وسيلة للتواصل</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-details">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>أرسل لنا رسالة</h2>
+      <div class="line"></div>
+      <p>نحن هنا للإجابة عن استفساراتك</p>
+    </div>
+    <div class="contact-details-grid">
+      <div class="reveal">
+        <form class="contact-form" id="contactForm">
+          <input type="text" name="name" placeholder="الاسم الكامل" required>
+          <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+          <input type="text" name="subject" placeholder="عنوان الرسالة">
+          <textarea name="message" placeholder="رسالتك..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="width:100%">إرسال الرسالة</button>
+        </form>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <h3 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.5rem;margin-bottom:1rem">معلومات إضافية</h3>
+        <div style="background:var(--bg-pattern);border-radius:var(--radius);padding:1.5rem">
+          <p><strong>🕐 أوقات العمل:</strong></p>
+          <p>السبت - الخميس: ٩:٠٠ ص - ٩:٠٠ م</p>
+          <p>الجمعة: ٢:٠٠ م - ٩:٠٠ م</p>
+          <br>
+          <p><strong>📱 وسائل التواصل الاجتماعي:</strong></p>
+          <p>انستغرام: @ehya_team</p>
+          <p>تويتر: @ehya_team</p>
+          <p>تليجرام: t.me/ehya_team</p>
+          <p>يوتيوب: Ehya Team</p>
+          <br>
+          <p><strong>🤝 شركاؤنا:</strong></p>
+          <p>• المسجد الكبير</p>
+          <p>• قاعة المؤتمرات الإسلامية</p>
+          <p>• مؤسسة السلام الخيرية</p>
+        </div>
+        <br>
+        <h3 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.5rem;margin-bottom:1rem">موقعنا على الخريطة</h3>
+        <div class="map-container">
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=46.6753%2C24.7136%2C46.7153%2C24.7336&layer=mapnik&marker=24.7236%2C46.6953" loading="lazy" title="خريطة موقع إحياء"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>إحياء</h4>
+      <p>فريق إسلامي دعوي تطوعي يسعى لنشر العلم النافع وبناء جيل واعٍ.</p>
+      <div class="social">
+        <a href="#">واتس</a>
+        <a href="#">تويتر</a>
+        <a href="#">انستا</a>
+        <a href="#">تليجرام</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن الفريق</a>
+        <a href="competitions.html">المسابقات</a>
+        <a href="events.html">الفعاليات</a>
+        <a href="courses.html">الدورات</a>
+        <a href="gallery.html">المعرض</a>
+        <a href="faq.html">الأسئلة</a>
+        <a href="contact.html">اتصل بنا</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>معلومات الاتصال</h4>
+      <p>📍 شارع السلام، بجانب المسجد الكبير</p>
+      <p>📞 +٩٦٦ ٥٥٥ ١٢٣ ٤٥٦</p>
+      <p>✉️ info@ehya-team.com</p>
+      <p>🕐 ٩:٠٠ ص - ٩:٠٠ م</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ٢٠٢٦ فريق إحياء. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop">↑</button>
+
+
+
+<script src="js/main.js"></script>
+</body>
+</html>

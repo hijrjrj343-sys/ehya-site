@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأسئلة الشائعة - إحياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700;900&family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .faq-categories { display: flex; gap: 1rem; justify-content: center; margin-bottom: 3rem; flex-wrap: wrap; }
+    .faq-cat-btn {
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      border: 2px solid var(--gold);
+      background: transparent;
+      color: var(--gold-dark);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+    .faq-cat-btn:hover,
+    .faq-cat-btn.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <a href="index.html" class="logo"><img src="assets/logo.png" alt="إحياء" class="logo-img"></a>
+  <nav id="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">عن الفريق</a>
+    <a href="competitions.html">المسابقات</a>
+    <a href="events.html">الفعاليات</a>
+    <a href="courses.html">الدورات</a>
+    <a href="gallery.html">المعرض</a>
+    <a href="faq.html" class="active">الأسئلة</a>
+    <a href="contact.html">اتصل بنا</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> / الأسئلة الشائعة</div>
+    <h1>الأسئلة الشائعة</h1>
+    <p>أجوبة عن أكثر الأسئلة التي تردنا</p>
+  </div>
+</section>
+
+<section class="faq" style="background:var(--bg-pattern)">
+  <div class="container">
+    <div class="faq-categories reveal">
+      <button class="faq-cat-btn active" data-cat="all">الكل</button>
+      <button class="faq-cat-btn" data-cat="register">التسجيل</button>
+      <button class="faq-cat-btn" data-cat="courses">الدورات</button>
+      <button class="faq-cat-btn" data-cat="competitions">المسابقات</button>
+      <button class="faq-cat-btn" data-cat="volunteer">التطوع</button>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal" data-cat="register">
+        <button class="faq-question">
+          <span>كيف يمكنني التسجيل في المسابقات؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>يمكنك التسجيل في المسابقات من خلال الضغط على زر "سجل الآن" في أي من صفحات المسابقات أو الفعاليات، أو عبر التواصل المباشر مع فريق المسابقات على واتساب. كما يمكنك ملء نموذج التسجيل الموجود في صفحة كل مسابقة.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" data-cat="courses">
+        <button class="faq-question">
+          <span>هل الدورات الصيفية مجانية؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>نعم، جميع الدورات الصيفية التي يقدمها فريق إحياء مجانية بالكامل، وذلك حرصاً منا على نشر العلم النافع وإتاحة الفرصة للجميع للاستفادة. فقط أحضر دفترك وهمتك!</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" data-cat="register">
+        <button class="faq-question">
+          <span>هل يوجد متطلبات عمرية للمشاركة؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>تختلف المتطلبات حسب النشاط. معظم فعالياتنا مخصصة للفئة العمرية من ١٥ إلى ٣٥ سنة، ولكن بعض المسابقات والدورات مفتوحة لجميع الأعمار. يرجى مراجعة تفاصيل كل نشاط للتأكد من الشروط.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" data-cat="volunteer">
+        <button class="faq-question">
+          <span>كيف يمكنني التطوع مع الفريق؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>يسعدنا دائماً انضمام متطوعين جدد! يمكنك التواصل معنا عبر صفحة "اتصل بنا" أو عبر مراسلتنا على واتساب. نبحث عن متطوعين في مجالات: التدريس، التنظيم، الإعلام، التصميم، البرمجة، وغيرها.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" data-cat="events">
+        <button class="faq-question">
+          <span>هل تنظمون فعاليات للعائلات؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>نعم، لدينا فعاليات مخصصة للعائلات مثل الإفطار الجماعي في رمضان والمخيمات العائلية. تابعوا إعلاناتنا على وسائل التواصل للمزيد من التفاصيل والمواعيد.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" data-cat="competitions">
+        <button class="faq-question">
+          <span>ما هي جوائز المسابقات؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>تختلف الجوائز حسب كل مسابقة. تتراوح الجوائز النقدية من ١٥٠$ إلى ٢٠٠٠$ للمراكز الأولى، بالإضافة إلى جوائز عينية قيمة وشهادات تقدير. راجع صفحة المسابقات لتفاصيل كل مسابقة.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" data-cat="courses">
+        <button class="faq-question">
+          <span>هل أحصل على شهادة بعد إتمام الدورة؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>نعم، يحصل المشاركون الذين يكملون الدورة بنسبة حضور ٨٠٪ على شهادة معتمدة من فريق إحياء، موقعة من المدرب ومشرف الدورة.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" data-cat="register">
+        <button class="faq-question">
+          <span>هل يمكنني التسجيل في أكثر من نشاط في نفس الوقت؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>نعم، يمكنك التسجيل في أي عدد من الأنشطة طالما أنها لا تتعارض في المواعيد. ننصح بعدم الإكثار لضمان الاستفادة القصوى من كل نشاط.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" data-cat="volunteer">
+        <button class="faq-question">
+          <span>هل هناك مقابلة للتطوع؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>نعم، بعد تقديم طلب التطوع سيتواصل معك فريق العلاقات العامة لإجراء مقابلة تعريفية بسيطة للتعرف على مهاراتك واهتماماتك وتحديد الدور المناسب لك.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal" data-cat="events">
+        <button class="faq-question">
+          <span>هل الفعاليات مخصصة للذكور فقط؟</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>لا، معظم فعالياتنا مخصصة للجميع. لدينا فعاليات للشباب والشابات، وفعاليات عائلية، وفعاليات منفصلة حسب الاحتياج. نوضح في الإعلان الفئة المستهدفة لكل فعالية.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>إحياء</h4>
+      <p>فريق إسلامي دعوي تطوعي يسعى لنشر العلم النافع وبناء جيل واعٍ.</p>
+      <div class="social">
+        <a href="#">واتس</a>
+        <a href="#">تويتر</a>
+        <a href="#">انستا</a>
+        <a href="#">تليجرام</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن الفريق</a>
+        <a href="competitions.html">المسابقات</a>
+        <a href="events.html">الفعاليات</a>
+        <a href="courses.html">الدورات</a>
+        <a href="gallery.html">المعرض</a>
+        <a href="faq.html">الأسئلة</a>
+        <a href="contact.html">اتصل بنا</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>معلومات الاتصال</h4>
+      <p>📍 شارع السلام، بجانب المسجد الكبير</p>
+      <p>📞 +٩٦٦ ٥٥٥ ١٢٣ ٤٥٦</p>
+      <p>✉️ info@ehya-team.com</p>
+      <p>🕐 ٩:٠٠ ص - ٩:٠٠ م</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ٢٠٢٦ فريق إحياء. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop">↑</button>
+
+
+
+<script src="js/main.js"></script>
+<script>
+  // FAQ category filter
+  document.querySelectorAll('.faq-cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.faq-cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('.faq-item').forEach(item => {
+        if (cat === 'all' || item.dataset.cat === cat) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

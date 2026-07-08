@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المسابقات القادمة - إحياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700;900&family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="header">
+  <a href="index.html" class="logo"><img src="assets/logo.png" alt="إحياء" class="logo-img"></a>
+  <nav id="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">عن الفريق</a>
+    <a href="competitions.html" class="active">المسابقات</a>
+    <a href="events.html">الفعاليات</a>
+    <a href="courses.html">الدورات</a>
+    <a href="gallery.html">المعرض</a>
+    <a href="faq.html">الأسئلة</a>
+    <a href="contact.html">اتصل بنا</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> / المسابقات</div>
+    <h1>المسابقات القادمة</h1>
+    <p>مسابقات متنوعة في القرآن والسنة والثقافة الإسلامية بجوائز قيمة</p>
+  </div>
+</section>
+
+<section class="competitions" style="background:var(--bg-pattern)">
+  <div class="container">
+    <div class="countdown-bar reveal">
+      <h3>⏳ أقرب مسابقة: مسابقة القرآن الكريم</h3>
+      <p>التسجيل مفتوح الآن! سارع بالتسجيل قبل اكتمال العدد</p>
+      <div class="countdown" id="countdown">
+        <div class="countdown-item"><div class="num" id="days">٠٠</div><div class="label">يوم</div></div>
+        <div class="countdown-dots">:</div>
+        <div class="countdown-item"><div class="num" id="hours">٠٠</div><div class="label">ساعة</div></div>
+        <div class="countdown-dots">:</div>
+        <div class="countdown-item"><div class="num" id="minutes">٠٠</div><div class="label">دقيقة</div></div>
+        <div class="countdown-dots">:</div>
+        <div class="countdown-item"><div class="num" id="seconds">٠٠</div><div class="label">ثانية</div></div>
+      </div>
+    </div>
+
+    <div class="section-title reveal">
+      <h2>جميع المسابقات</h2>
+      <div class="line"></div>
+      <p>اختر مسابقتك المفضلة وشارك في جوائز قيمة</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card reveal">
+        <div class="card-img"><img src="assets/competition-quran.jpg" alt="مسابقة القرآن الكريم" class="card-img-img"></div>
+        <div class="card-body">
+          <h3>مسابقة القرآن الكريم</h3>
+          <div class="meta"><span>📅 ١ أغسطس ٢٠٢٦</span><span>📍 المسجد الكبير</span></div>
+          <p>مسابقة في حفظ وتجويد القرآن الكريم بجوائز قيمة للمراكز الثلاثة الأولى. الفئات: حفظ ١٠ أجزاء، حفظ ٥ أجزاء، حفظ جزء واحد.</p>
+          <div class="meta"><span>🏆 الجوائز: ١٠٠٠$ - ٥٠٠$ - ٣٠٠$</span></div>
+          <a href="YOUR_FORM_LINK_HERE" target="_blank" class="btn btn-primary btn-sm form-link-btn">سجل الآن</a>
+          <span class="tag tag-gold" style="margin-right:0.5rem">تسجيل مفتوح</span>
+        </div>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        <div class="card-img"><img src="assets/competition-seerah.jpg" alt="مسابقة السيرة النبوية" class="card-img-img"></div>
+        <div class="card-body">
+          <h3>مسابقة السيرة النبوية</h3>
+          <div class="meta"><span>📅 ١٥ أغسطس ٢٠٢٦</span><span>📍 قاعة المؤتمرات</span></div>
+          <p>اختبار معلومات شامل في السيرة النبوية العطرة من الولادة إلى الوفاة. يشمل أسئلة في شمائله ﷺ وغزواته وأخلاقه وصفاته.</p>
+          <div class="meta"><span>🏆 الجوائز: ٧٠٠$ - ٤٠٠$ - ٢٠٠$</span></div>
+          <a href="YOUR_FORM_LINK_HERE" target="_blank" class="btn btn-primary btn-sm form-link-btn">سجل الآن</a>
+          <span class="tag tag-green" style="margin-right:0.5rem">قريباً</span>
+        </div>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <div class="card-img"><img src="assets/competition-culture.jpg" alt="مسابقة الثقافة الإسلامية" class="card-img-img"></div>
+        <div class="card-body">
+          <h3>مسابقة الثقافة الإسلامية</h3>
+          <div class="meta"><span>📅 ١ سبتمبر ٢٠٢٦</span><span>📍 أونلاين</span></div>
+          <p>مسابقة شاملة في الفقه والعقيدة والتاريخ الإسلامي. مشاركة متاحة للجميع عن بعد. جوائز كبيرة للفائزين.</p>
+          <div class="meta"><span>🏆 الجوائز: ١٠٠٠$ - ٦٠٠$ - ٣٠٠$</span></div>
+          <a href="YOUR_FORM_LINK_HERE" target="_blank" class="btn btn-primary btn-sm form-link-btn">سجل الآن</a>
+          <span class="tag tag-gold" style="margin-right:0.5rem">تسجيل مفتوح</span>
+        </div>
+      </div>
+      <div class="card reveal reveal-delay-3">
+        <div class="card-img"><img src="assets/competition-adhan.jpg" alt="مسابقة الأذان" class="card-img-img"></div>
+        <div class="card-body">
+          <h3>مسابقة الأذان</h3>
+          <div class="meta"><span>📅 ١٠ أكتوبر ٢٠٢٦</span><span>📍 المسجد الكبير</span></div>
+          <p>مسابقة في فن الأذان بصوت جميل وحسن. لجنة تحكيم متخصصة لتقييم الأداء والصوت والنبرات.</p>
+          <div class="meta"><span>🏆 الجوائز: ٥٠٠$ - ٣٠٠$ - ١٥٠$</span></div>
+          <span class="tag tag-green">قريباً</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-img"><img src="assets/competition-research.jpg" alt="مسابقة البحث العلمي" class="card-img-img"></div>
+        <div class="card-body">
+          <h3>مسابقة البحث العلمي</h3>
+          <div class="meta"><span>📅 ١٥ نوفمبر ٢٠٢٦</span><span>📍 تقديم إلكتروني</span></div>
+          <p>مسابقة في كتابة الأبحاث العلمية في مواضيع إسلامية معاصرة. جوائز قيمة للأبحاث المتميزة.</p>
+          <div class="meta"><span>🏆 الجوائز: ٢٠٠٠$ - ١٠٠٠$ - ٥٠٠$</span></div>
+          <span class="tag tag-blue">التفاصيل قريباً</span>
+        </div>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <div class="card-img"><img src="assets/competition-placeholder.jpg" alt="مسابقة الحديث النبوي" class="card-img-img"></div>
+        <div class="card-body">
+          <h3>مسابقة الحديث النبوي</h3>
+          <div class="meta"><span>📅 ديسمبر ٢٠٢٦</span><span>📍 المسجد الكبير</span></div>
+          <p>مسابقة في حفظ وفهم الأحاديث النبوية الشريفة مع شرح معانيها. تشمل صحيح البخاري ومسلم.</p>
+          <div class="meta"><span>🏆 الجوائز: ٨٠٠$ - ٤٠٠$ - ٢٠٠$</span></div>
+          <span class="tag tag-green">قريباً</span>
+        </div>
+      </div>
+      <div class="card reveal reveal-delay-3">
+        <div class="card-img"><img src="assets/competition-placeholder.jpg" alt="مسابقة اللغة العربية" class="card-img-img"></div>
+        <div class="card-body">
+          <h3>مسابقة اللغة العربية</h3>
+          <div class="meta"><span>📅 يناير ٢٠٢٧</span><span>📍 قاعة المؤتمرات</span></div>
+          <p>مسابقة في اللغة العربية نحوها وصرفها وبلاغتها وأدبها. اختبار شامل لمهارات اللغة.</p>
+          <div class="meta"><span>🏆 الجوائز: ٦٠٠$ - ٣٠٠$ - ١٥٠$</span></div>
+          <span class="tag tag-blue">التفاصيل قريباً</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-img"><img src="assets/competition-placeholder.jpg" alt="مسابقة العلوم الإسلامية" class="card-img-img"></div>
+        <div class="card-body">
+          <h3>مسابقة العلوم الإسلامية</h3>
+          <div class="meta"><span>📅 فبراير ٢٠٢٧</span><span>📍 أونلاين</span></div>
+          <p>مسابقة شاملة في العلوم الإسلامية: التفسير، العقيدة، الفقه، أصول الفقه، ومصطلح الحديث.</p>
+          <div class="meta"><span>🏆 الجوائز: ١٢٠٠$ - ٧٠٠$ - ٤٠٠$</span></div>
+          <span class="tag tag-blue">التفاصيل قريباً</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="competitions" style="background:var(--white)">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>جدول المسابقات</h2>
+      <div class="line"></div>
+      <p>خط زمني للمسابقات القادمة</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>المسابقة</th><th>التاريخ</th><th>المكان</th><th>الجوائز</th><th>الحالة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>القرآن الكريم</td><td>١ أغسطس ٢٠٢٦</td><td>المسجد الكبير</td><td>١٠٠٠$</td><td><span class="tag tag-gold">تسجيل مفتوح</span></td></tr>
+          <tr><td>السيرة النبوية</td><td>١٥ أغسطس ٢٠٢٦</td><td>قاعة المؤتمرات</td><td>٧٠٠$</td><td><span class="tag tag-green">قريباً</span></td></tr>
+          <tr><td>الثقافة الإسلامية</td><td>١ سبتمبر ٢٠٢٦</td><td>أونلاين</td><td>١٠٠٠$</td><td><span class="tag tag-gold">تسجيل مفتوح</span></td></tr>
+          <tr><td>الأذان</td><td>١٠ أكتوبر ٢٠٢٦</td><td>المسجد الكبير</td><td>٥٠٠$</td><td><span class="tag tag-green">قريباً</span></td></tr>
+          <tr><td>البحث العلمي</td><td>١٥ نوفمبر ٢٠٢٦</td><td>إلكتروني</td><td>٢٠٠٠$</td><td><span class="tag tag-blue">قيد الإعداد</span></td></tr>
+          <tr><td>الحديث النبوي</td><td>ديسمبر ٢٠٢٦</td><td>المسجد الكبير</td><td>٨٠٠$</td><td><span class="tag tag-green">قريباً</span></td></tr>
+          <tr><td>اللغة العربية</td><td>يناير ٢٠٢٧</td><td>قاعة المؤتمرات</td><td>٦٠٠$</td><td><span class="tag tag-blue">قيد الإعداد</span></td></tr>
+          <tr><td>العلوم الإسلامية</td><td>فبراير ٢٠٢٧</td><td>أونلاين</td><td>١٢٠٠$</td><td><span class="tag tag-blue">قيد الإعداد</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>إحياء</h4>
+      <p>فريق إسلامي دعوي تطوعي يسعى لنشر العلم النافع وبناء جيل واعٍ.</p>
+      <div class="social">
+        <a href="#">واتس</a>
+        <a href="#">تويتر</a>
+        <a href="#">انستا</a>
+        <a href="#">تليجرام</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن الفريق</a>
+        <a href="competitions.html">المسابقات</a>
+        <a href="events.html">الفعاليات</a>
+        <a href="courses.html">الدورات</a>
+        <a href="gallery.html">المعرض</a>
+        <a href="faq.html">الأسئلة</a>
+        <a href="contact.html">اتصل بنا</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>معلومات الاتصال</h4>
+      <p>📍 شارع السلام، بجانب المسجد الكبير</p>
+      <p>📞 +٩٦٦ ٥٥٥ ١٢٣ ٤٥٦</p>
+      <p>✉️ info@ehya-team.com</p>
+      <p>🕐 ٩:٠٠ ص - ٩:٠٠ م</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ٢٠٢٦ فريق إحياء. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop">↑</button>
+
+
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عن الفريق - إحياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700;900&family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-detailed { background: var(--white); }
+    .about-detailed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-detailed h3 { font-family: 'Amiri', serif; color: var(--primary); font-size: 1.6rem; margin-bottom: 1rem; }
+    .about-detailed p { color: #444; margin-bottom: 1rem; }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+    .value-card {
+      background: var(--white); border-radius: var(--radius); padding: 2rem 1.5rem;
+      text-align: center; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.04);
+      transition: var(--transition);
+    }
+    .value-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .value-card .icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .value-card h4 { color: var(--primary); font-size: 1.1rem; }
+    .value-card p { color: #666; font-size: 0.9rem; margin-top: 0.3rem; }
+    .team-section { background: var(--bg-pattern); }
+    @media (max-width: 768px) {
+      .about-detailed-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <a href="index.html" class="logo"><img src="assets/logo.png" alt="إحياء" class="logo-img"></a>
+  <nav id="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html" class="active">عن الفريق</a>
+    <a href="competitions.html">المسابقات</a>
+    <a href="events.html">الفعاليات</a>
+    <a href="courses.html">الدورات</a>
+    <a href="gallery.html">المعرض</a>
+    <a href="faq.html">الأسئلة</a>
+    <a href="contact.html">اتصل بنا</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a> / عن الفريق</div>
+    <h1>عن فريق إحياء</h1>
+    <p>نحو مجتمع إسلامي واعٍ ومتماسك</p>
+  </div>
+</section>
+
+<section class="about-detailed">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>من نحن</h2>
+      <div class="line"></div>
+      <p>فريق إسلامي دعوي تطوعي يسعى لنشر الخير</p>
+    </div>
+    <div class="about-detailed-grid">
+      <div class="reveal">
+        <h3>قصتنا</h3>
+        <p>انطلق فريق <strong>إحياء</strong> في بداية عام ٢٠٢٢ بمبادرة من مجموعة من الشباب الطموح الذين آمنوا بأهمية العمل الدعوي المنظم والهادف. بدأنا بفعاليات صغيرة وتنامت بفضل الله ثم بدعم المجتمع لتشمل مسابقات ودورات وفعاليات على مدار العام.</p>
+        <p>اليوم، نحن فريق يضم أكثر من ٥٠ عضواً نشطاً، ونفخر بتقديم أكثر من ١٢ فعالية سنوياً يستفيد منها المئات من أبناء المجتمع.</p>
+        <h3 style="margin-top:2rem">رؤيتنا</h3>
+        <p>الريادة في العمل الإسلامي الشبابي، وبناء جيل مسلم واعٍ ومتمسك بدينه، قادر على الإسهام في نهضة مجتمعه.</p>
+        <h3 style="margin-top:2rem">رسالتنا</h3>
+        <p>إحياء القيم الإسلامية في نفوس الشباب، ونشر العلم الشرعي الوسطي بأسلوب معاصر، وتوفير بيئة إيمانية محفزة للتعلم والتطور.</p>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <h3>أهدافنا</h3>
+        <p><strong>📖 نشر العلم:</strong> تقديم برامج تعليمية شرعية متنوعة تناسب جميع المستويات.</p>
+        <p><strong>🤝 بناء المجتمع:</strong> إنشاء مجتمع شبابي متماسك قائم على التعاون والأخوة.</p>
+        <p><strong>🌟 تنمية المهارات:</strong> تطوير قدرات الشباب ومهاراتهم الحياتية والقيادية.</p>
+        <p><strong>🎯 التوعية:</strong> نشر الوعي الإسلامي الصحيح ومواجهة الأفكار المنحرفة.</p>
+        <p><strong>💪 تمكين الشباب:</strong> إعداد كوادر شبابية قادرة على حمل رسالة الإسلام.</p>
+        <br>
+        <div class="stats" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="stat-card">
+            <div class="num">+٥٠</div>
+            <div class="label">عضو نشط</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">+١٢</div>
+            <div class="label">فعالية سنوياً</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">+٣٠٠</div>
+            <div class="label">مستفيد</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">+٥</div>
+            <div class="label">دورات صيفية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team-section" id="team">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>فريقنا</h2>
+      <div class="line"></div>
+      <p>نخبة من الشباب الطموح يعملون بروح الفريق الواحد</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">🟢</div>
+        <h4>أحمد عبد الله</h4>
+        <div class="role">المدير التنفيذي</div>
+        <p>مؤسس الفريق ومشرف عام على البرامج والأنشطة</p>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">📖</div>
+        <h4>محمد عبد الرحمن</h4>
+        <div class="role">مشرف المسابقات</div>
+        <p>مسؤول عن تصميم وإدارة المسابقات العلمية والثقافية</p>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar">🎯</div>
+        <h4>سارة خالد</h4>
+        <div class="role">منسقة الدورات</div>
+        <p>تشرف على تنظيم الدورات الصيفية والبرامج التدريبية</p>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar">🤝</div>
+        <h4>عمر يوسف</h4>
+        <div class="role">مشرف الفعاليات</div>
+        <p>مسؤول عن تنظيم وإدارة الفعاليات والملتقيات الشبابية</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">💻</div>
+        <h4>فاطمة أحمد</h4>
+        <div class="role">إعلامية الفريق</div>
+        <p>تتولى التصميم والنشر والتغطية الإعلامية للفعاليات</p>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">📊</div>
+        <h4>خالد حسن</h4>
+        <div class="role">العلاقات العامة</div>
+        <p>مسؤول عن التواصل مع الجهات الخارجية والشراكات</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--white)">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2>قيمنا</h2>
+      <div class="line"></div>
+      <p>المبادئ التي نعمل بها</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="icon">🤲</div>
+        <h4>الإخلاص</h4>
+        <p>نعمل خالصاً لوجه الله تعالى، نبتغي مرضاته في كل ما نقدمه.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <div class="icon">📚</div>
+        <h4>العلم</h4>
+        <p>نشر العلم الشرعي الصحيح هو جوهر رسالتنا ومنطلق عملنا.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="icon">🤝</div>
+        <h4>التعاون</h4>
+        <p>روح الفريق والعمل الجماعي هي أساس نجاحنا وتطورنا.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="icon">🌟</div>
+        <h4>التميز</h4>
+        <p>نسعى دائماً لتقديم الأفضل في كل برامجنا وأنشطتنا.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>إحياء</h4>
+      <p>فريق إسلامي دعوي تطوعي يسعى لنشر العلم النافع وبناء جيل واعٍ.</p>
+      <div class="social">
+        <a href="#">واتس</a>
+        <a href="#">تويتر</a>
+        <a href="#">انستا</a>
+        <a href="#">تليجرام</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن الفريق</a>
+        <a href="competitions.html">المسابقات</a>
+        <a href="events.html">الفعاليات</a>
+        <a href="courses.html">الدورات</a>
+        <a href="gallery.html">المعرض</a>
+        <a href="faq.html">الأسئلة</a>
+        <a href="contact.html">اتصل بنا</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>معلومات الاتصال</h4>
+      <p>📍 شارع السلام، بجانب المسجد الكبير</p>
+      <p>📞 +٩٦٦ ٥٥٥ ١٢٣ ٤٥٦</p>
+      <p>✉️ info@ehya-team.com</p>
+      <p>🕐 ٩:٠٠ ص - ٩:٠٠ م</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ٢٠٢٦ فريق إحياء. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop">↑</button>
+
+
+
+<script src="js/main.js"></script>
+</body>
+</html>
