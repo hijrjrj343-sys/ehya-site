@@ -1,0 +1,11 @@
+[
+  {"id":1,"title":"مسابقة القرآن الكريم","image":"gallery-quran.jpg","size":"large"},
+  {"id":2,"title":"ملتقى الشباب الأسبوعي","image":"gallery-meeting.jpg","size":""},
+  {"id":3,"title":"مخيم إحياء الشبابي","image":"gallery-camp.jpg","size":"tall"},
+  {"id":4,"title":"الدورات الصيفية","image":"gallery-courses.jpg","size":""},
+  {"id":5,"title":"ليالي رمضان","image":"gallery-ramadan.jpg","size":""},
+  {"id":6,"title":"حفل توزيع الجوائز","image":"gallery-awards.jpg","size":""},
+  {"id":7,"title":"دورة التربية الإيمانية","image":"gallery-iman.jpg","size":""},
+  {"id":8,"title":"اليوم الرياضي","image":"gallery-sports.jpg","size":""},
+  {"id":9,"title":"نادي الكتاب الإسلامي","image":"gallery-bookclub.jpg","size":""}
+]

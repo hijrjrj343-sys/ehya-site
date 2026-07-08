@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم - إحياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700;900&family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #1a6b3c; --dark: #0d2818; --gold: #c9a84c; --gold-dark: #a8862e;
+  --light: #f7f3e8; --white: #ffffff; --radius: 12px; --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --font-display: 'Amiri', serif; --font-body: 'Cairo', sans-serif;
+}
+body { font-family: var(--font-body); background: var(--light); color: #222; line-height: 1.8; }
+*:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* --- Login --- */
+.login-page {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--dark) 0%, #1a4a2e 50%, var(--primary) 100%);
+  position: relative; overflow: hidden;
+}
+.login-page::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.06) 0%, transparent 50%);
+}
+.login-box {
+  background: rgba(255,255,255,0.05); backdrop-filter: blur(20px);
+  border: 1px solid rgba(201,168,76,0.15); border-radius: var(--radius);
+  padding: 3rem 2.5rem; width: 100%; max-width: 400px; position: relative;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+.login-box h1 {
+  font-family: var(--font-display); color: var(--gold); text-align: center;
+  font-size: 2rem; margin-bottom: 0.3rem;
+}
+.login-box p { color: rgba(255,255,255,0.5); text-align: center; margin-bottom: 2rem; font-size: 0.9rem; }
+.login-box input {
+  width: 100%; padding: 0.85rem 1.2rem; margin-bottom: 1rem;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+  background: rgba(255,255,255,0.06); color: var(--white);
+  font-family: var(--font-body); font-size: 1rem; direction: rtl; transition: 0.3s;
+}
+.login-box input::placeholder { color: rgba(255,255,255,0.3); }
+.login-box input:focus {
+  outline: none; border-color: var(--gold); background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+}
+.login-btn {
+  width: 100%; padding: 0.85rem; border: none; border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--dark); font-family: var(--font-body); font-weight: 700;
+  font-size: 1rem; cursor: pointer; transition: 0.3s;
+}
+.login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.3); }
+.login-error { color: #ff6b6b; font-size: 0.85rem; text-align: center; margin-top: 0.5rem; display: none; }
+
+/* --- Dashboard --- */
+.dashboard { display: none; }
+.dash-header {
+  background: linear-gradient(135deg, var(--dark), #1a4a2e);
+  padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(201,168,76,0.1); position: sticky; top: 0; z-index: 100;
+}
+.dash-header h2 {
+  font-family: var(--font-display); color: var(--gold); font-size: 1.3rem;
+}
+.dash-header .user-info { display: flex; align-items: center; gap: 1rem; }
+.dash-header .user-info span { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+.logout-btn {
+  padding: 0.4rem 1.2rem; border-radius: 50px; border: 1px solid rgba(255,255,255,0.15);
+  background: transparent; color: rgba(255,255,255,0.7); cursor: pointer;
+  font-family: var(--font-body); font-size: 0.8rem; transition: 0.3s;
+}
+.logout-btn:hover { background: rgba(255,255,255,0.05); color: var(--gold); border-color: var(--gold); }
+
+/* Stats */
+.stats-row {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem; padding: 1.5rem 2rem; max-width: 1200px; margin: 0 auto;
+}
+.stat-card {
+  background: var(--white); border-radius: var(--radius); padding: 1.2rem;
+  text-align: center; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.04);
+  transition: 0.3s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+.stat-card .num {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-card .label { font-size: 0.85rem; color: #666; margin-top: 0.2rem; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; padding: 0 2rem; max-width: 1200px; margin: 0 auto; }
+.tab-btn {
+  padding: 0.7rem 1.5rem; border: none; background: transparent;
+  color: #888; font-family: var(--font-body); font-weight: 600; font-size: 0.9rem;
+  cursor: pointer; border-bottom: 3px solid transparent; transition: 0.3s;
+}
+.tab-btn:hover { color: var(--primary); }
+.tab-btn.active { color: var(--gold-dark); border-bottom-color: var(--gold); }
+
+/* Content */
+.tab-content { display: none; padding: 1.5rem 2rem; max-width: 1200px; margin: 0 auto; }
+.tab-content.active { display: block; }
+
+/* Toolbar */
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem; }
+.toolbar h3 { font-family: var(--font-display); color: var(--primary); font-size: 1.3rem; }
+.add-btn {
+  padding: 0.5rem 1.2rem; border: none; border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--dark); font-weight: 700; cursor: pointer;
+  font-family: var(--font-body); font-size: 0.85rem; transition: 0.3s;
+}
+.add-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.3); }
+
+/* Table */
+.table-wrap {
+  overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow);
+  background: var(--white);
+}
+table { width: 100%; border-collapse: collapse; min-width: 700px; }
+th, td { padding: 0.8rem 1rem; text-align: right; border-bottom: 1px solid rgba(0,0,0,0.04); font-size: 0.88rem; }
+th { background: var(--primary); color: var(--gold); font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(201,168,76,0.04); }
+td.actions { white-space: nowrap; }
+.edit-btn, .del-btn {
+  padding: 0.3rem 0.8rem; border: none; border-radius: 6px; cursor: pointer;
+  font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; transition: 0.3s;
+}
+.edit-btn { background: rgba(201,168,76,0.12); color: var(--gold-dark); }
+.edit-btn:hover { background: rgba(201,168,76,0.25); }
+.del-btn { background: rgba(220,50,50,0.1); color: #c0392b; margin-right: 0.4rem; }
+.del-btn:hover { background: rgba(220,50,50,0.2); }
+
+/* Modal */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(13,40,24,0.7);
+  backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white); border-radius: var(--radius); padding: 2rem;
+  width: 100%; max-width: 600px; max-height: 85vh; overflow-y: auto;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+.modal h3 { font-family: var(--font-display); color: var(--primary); font-size: 1.3rem; margin-bottom: 1.5rem; }
+.modal .form-group { margin-bottom: 1rem; }
+.modal label { display: block; font-size: 0.85rem; color: #555; margin-bottom: 0.3rem; font-weight: 600; }
+.modal input, .modal select, .modal textarea {
+  width: 100%; padding: 0.7rem 1rem; border: 2px solid #e8e4d8; border-radius: 8px;
+  font-family: var(--font-body); font-size: 0.9rem; direction: rtl; transition: 0.3s;
+}
+.modal input:focus, .modal select:focus, .modal textarea:focus {
+  outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+}
+.modal textarea { height: 80px; resize: vertical; }
+.modal .btn-row { display: flex; gap: 0.8rem; margin-top: 1.5rem; justify-content: flex-start; }
+.modal .btn-row button {
+  padding: 0.6rem 1.5rem; border-radius: 50px; border: none;
+  font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.3s;
+}
+.modal .btn-row .save-btn { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--dark); }
+.modal .btn-row .save-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.3); }
+.modal .btn-row .cancel-btn { background: rgba(0,0,0,0.05); color: #666; }
+.modal .btn-row .cancel-btn:hover { background: rgba(0,0,0,0.1); }
+
+/* Notification */
+.notif {
+  position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%) translateY(-20px);
+  padding: 0.8rem 1.5rem; border-radius: 10px; color: var(--white); font-size: 0.9rem;
+  z-index: 2000; opacity: 0; visibility: hidden; transition: 0.4s; white-space: nowrap;
+}
+.notif.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.notif.success { background: var(--primary); }
+.notif.error { background: #c0392b; }
+
+/* Password change section */
+.pass-section {
+  margin-top: 2rem; padding: 1.5rem; background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.04);
+}
+.pass-section h4 { font-family: var(--font-display); color: var(--primary); margin-bottom: 1rem; }
+.pass-section .form-group { margin-bottom: 0.8rem; }
+.pass-section input {
+  width: 100%; max-width: 300px; padding: 0.6rem 1rem;
+  border: 2px solid #e8e4d8; border-radius: 8px;
+  font-family: var(--font-body); font-size: 0.9rem; direction: rtl; transition: 0.3s;
+}
+.pass-section input:focus { outline: none; border-color: var(--gold); }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .dash-header { padding: 0.8rem 1rem; }
+  .stats-row { padding: 1rem; grid-template-columns: repeat(3, 1fr); }
+  .tabs { padding: 0 1rem; overflow-x: auto; }
+  .tab-btn { padding: 0.6rem 1rem; font-size: 0.82rem; white-space: nowrap; }
+  .tab-content { padding: 1rem; }
+  .login-box { padding: 2rem 1.5rem; margin: 1rem; }
+}
+@media (max-width: 540px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="login-page" style="display:flex">
+  <div class="login-box">
+    <h1>إحياء</h1>
+    <p>لوحة التحكم</p>
+    <input type="password" id="passwordInput" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">دخول</button>
+    <div class="login-error" id="loginError">كلمة المرور غير صحيحة</div>
+  </div>
+</div>
+
+<div id="dashboard" class="dashboard">
+  <div class="dash-header">
+    <h2>🔰 لوحة تحكم إحياء</h2>
+    <div class="user-info">
+      <span>مدير الموقع</span>
+      <button class="logout-btn" onclick="doLogout()">خروج</button>
+    </div>
+  </div>
+
+  <div class="stats-row" id="statsRow"></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="competitions">المسابقات</button>
+    <button class="tab-btn" data-tab="events">الفعاليات</button>
+    <button class="tab-btn" data-tab="courses">الدورات</button>
+    <button class="tab-btn" data-tab="gallery">المعرض</button>
+  </div>
+
+  <div class="tab-content active" id="tab-competitions">
+    <div class="toolbar"><h3>المسابقات</h3><button class="add-btn" onclick="openAdd('competitions')">+ إضافة مسابقة</button></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>العنوان</th><th>التاريخ</th><th>المكان</th><th>الجوائز</th><th>الحالة</th><th></th></tr></thead><tbody id="tbody-competitions"></tbody></table></div>
+  </div>
+
+  <div class="tab-content" id="tab-events">
+    <div class="toolbar"><h3>الفعاليات</h3><button class="add-btn" onclick="openAdd('events')">+ إضافة فعالية</button></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>العنوان</th><th>التاريخ</th><th>المكان</th><th>التوقيت</th><th>الحالة</th><th></th></tr></thead><tbody id="tbody-events"></tbody></table></div>
+  </div>
+
+  <div class="tab-content" id="tab-courses">
+    <div class="toolbar"><h3>الدورات</h3><button class="add-btn" onclick="openAdd('courses')">+ إضافة دورة</button></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>العنوان</th><th>الشهر</th><th>المدة</th><th>المدرب</th><th>الحالة</th><th></th></tr></thead><tbody id="tbody-courses"></tbody></table></div>
+  </div>
+
+  <div class="tab-content" id="tab-gallery">
+    <div class="toolbar"><h3>المعرض</h3><button class="add-btn" onclick="openAdd('gallery')">+ إضافة صورة</button></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>العنوان</th><th>اسم الملف</th><th>الحجم</th><th></th></tr></thead><tbody id="tbody-gallery"></tbody></table></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<script>
+const API = '';
+let currentType = 'competitions';
+let editId = null;
+
+function _(id) { return document.getElementById(id); }
+
+function notif(msg, type) {
+  const n = _('notif');
+  n.textContent = msg;
+  n.className = 'notif ' + type + ' show';
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+// --- Auth ---
+async function doLogin() {
+  const pwd = _('passwordInput').value;
+  try {
+    const r = await fetch(API + '/api/admin/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pwd })
+    });
+    const d = await r.json();
+    if (d.success) {
+      _('loginError').style.display = 'none';
+      _('loginPage').style.display = 'none';
+      _('dashboard').style.display = 'block';
+      initDashboard();
+    } else {
+      _('loginError').style.display = 'block';
+      _('passwordInput').value = '';
+    }
+  } catch(e) { _('loginError').style.display = 'block'; }
+}
+
+async function doLogout() {
+  await fetch(API + '/api/admin/logout');
+  _('dashboard').style.display = 'none';
+  _('loginPage').style.display = 'flex';
+  _('passwordInput').value = '';
+}
+
+async function checkAuth() {
+  try {
+    const r = await fetch(API + '/api/admin/check');
+    const d = await r.json();
+    if (d.authenticated) {
+      _('loginPage').style.display = 'none';
+      _('dashboard').style.display = 'block';
+      initDashboard();
+    }
+  } catch(e) {}
+}
+
+// --- Dashboard Init ---
+async function initDashboard() {
+  setupTabs();
+  await loadStats();
+  await loadData('competitions');
+}
+
+// --- Tabs ---
+function setupTabs() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      currentType = tab;
+      _('tab-' + tab).classList.add('active');
+      loadData(tab);
+    });
+  });
+}
+
+// --- Stats ---
+async function loadStats() {
+  try {
+    const r = await fetch(API + '/api/stats');
+    const d = await r.json();
+    _('statsRow').innerHTML = `
+      <div class="stat-card"><div class="num">${d.totalCompetitions||0}</div><div class="label">مسابقة</div></div>
+      <div class="stat-card"><div class="num">${d.totalEvents||0}</div><div class="label">فعالية</div></div>
+      <div class="stat-card"><div class="num">${d.totalCourses||0}</div><div class="label">دورة</div></div>
+      <div class="stat-card"><div class="num">${d.totalGallery||0}</div><div class="label">صورة</div></div>
+      <div class="stat-card"><div class="num">${d.totalRegistrations||0}</div><div class="label">تسجيل</div></div>
+      <div class="stat-card"><div class="num">${d.totalContacts||0}</div><div class="label">رسالة</div></div>
+    `;
+  } catch(e) {}
+}
+
+// --- Load Data ---
+async function loadData(type) {
+  try {
+    const r = await fetch(API + '/api/data/' + type);
+    const items = await r.json();
+    renderTable(type, items);
+  } catch(e) { notif('فشل تحميل البيانات', 'error'); }
+}
+
+function renderTable(type, items) {
+  const tbody = _('tbody-' + type);
+  if (!items || !items.length) { tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#999;padding:2rem">لا توجد بيانات</td></tr>'; return; }
+  tbody.innerHTML = items.map(item => {
+    const row = type === 'competitions' ? `
+      <td>${item.id}</td>
+      <td><strong>${esc(item.title)}</strong></td>
+      <td>${esc(item.date)}</td>
+      <td>${esc(item.location)}</td>
+      <td>${esc(item.prizes||'')}</td>
+      <td><span class="tag-sm" style="background:${tagBg(item.tagClass)};color:${tagColor(item.tagClass)};padding:0.15rem 0.6rem;border-radius:10px;font-size:0.78rem">${esc(item.tag)}</span></td>
+    ` : type === 'events' ? `
+      <td>${item.id}</td>
+      <td><strong>${esc(item.title)}</strong></td>
+      <td>${esc(item.date)}</td>
+      <td>${esc(item.location)}</td>
+      <td>${esc(item.time)}</td>
+      <td><span class="tag-sm" style="background:${tagBg(item.tagClass)};color:${tagColor(item.tagClass)};padding:0.15rem 0.6rem;border-radius:10px;font-size:0.78rem">${esc(item.tag)}</span></td>
+    ` : type === 'courses' ? `
+      <td>${item.id}</td>
+      <td><strong>${esc(item.title)}</strong></td>
+      <td>${esc(item.month)}</td>
+      <td>${esc(item.duration)}</td>
+      <td>${esc(item.instructor||'')}</td>
+      <td><span class="tag-sm" style="background:${tagBg(item.tagClass)};color:${tagColor(item.tagClass)};padding:0.15rem 0.6rem;border-radius:10px;font-size:0.78rem">${esc(item.tag)}</span></td>
+    ` : type === 'gallery' ? `
+      <td>${item.id}</td>
+      <td><strong>${esc(item.title)}</strong></td>
+      <td>${esc(item.image)}</td>
+      <td>${esc(item.size||'-')}</td>
+    ` : '';
+    return `<tr>${row}<td class="actions">
+      <button class="edit-btn" onclick="openEdit('${type}',${item.id})">✏️ تعديل</button>
+      <button class="del-btn" onclick="deleteItem('${type}',${item.id})">🗑️ حذف</button>
+    </td></tr>`;
+  }).join('');
+}
+
+function tagBg(cls) {
+  return cls === 'tag-gold' ? 'rgba(201,168,76,0.15)' :
+         cls === 'tag-green' ? 'rgba(26,107,60,0.1)' :
+         cls === 'tag-red' ? 'rgba(220,50,50,0.1)' : 'rgba(52,152,219,0.1)';
+}
+function tagColor(cls) {
+  return cls === 'tag-gold' ? '#8a6d1a' :
+         cls === 'tag-green' ? 'var(--primary)' :
+         cls === 'tag-red' ? '#c0392b' : '#2980b9';
+}
+function esc(s) { const d = document.createElement('div'); d.textContent = s||''; return d.innerHTML; }
+
+// --- Form Fields Config ---
+const FIELD_CONFIG = {
+  competitions: [
+    { key: 'title', label: 'العنوان', type: 'text' },
+    { key: 'date', label: 'التاريخ', type: 'text' },
+    { key: 'location', label: 'المكان', type: 'text' },
+    { key: 'time', label: 'التوقيت', type: 'text' },
+    { key: 'description', label: 'الوصف', type: 'textarea' },
+    { key: 'prizes', label: 'الجوائز', type: 'text' },
+    { key: 'image', label: 'اسم ملف الصورة', type: 'text' },
+    { key: 'formLink', label: 'رابط التسجيل (Google Form)', type: 'text' },
+    { key: 'tag', label: 'وسم الحالة', type: 'text' },
+    { key: 'tagClass', label: 'لون الوسم', type: 'select', options: ['tag-gold','tag-green','tag-red','tag-blue'] },
+    { key: 'tableStatus', label: 'حالة الجدول', type: 'text' }
+  ],
+  events: [
+    { key: 'title', label: 'العنوان', type: 'text' },
+    { key: 'date', label: 'التاريخ', type: 'text' },
+    { key: 'time', label: 'التوقيت', type: 'text' },
+    { key: 'location', label: 'المكان', type: 'text' },
+    { key: 'description', label: 'الوصف', type: 'textarea' },
+    { key: 'image', label: 'اسم ملف الصورة', type: 'text' },
+    { key: 'formLink', label: 'رابط التسجيل', type: 'text' },
+    { key: 'tag', label: 'وسم الحالة', type: 'text' },
+    { key: 'tagClass', label: 'لون الوسم', type: 'select', options: ['tag-gold','tag-green','tag-red','tag-blue'] },
+    { key: 'tableDay', label: 'اليوم (للجدول)', type: 'text' },
+    { key: 'tableStatus', label: 'حالة الجدول', type: 'text' }
+  ],
+  courses: [
+    { key: 'title', label: 'العنوان', type: 'text' },
+    { key: 'month', label: 'الشهر', type: 'text' },
+    { key: 'schedule', label: 'الموعد', type: 'text' },
+    { key: 'duration', label: 'المدة', type: 'text' },
+    { key: 'description', label: 'الوصف', type: 'textarea' },
+    { key: 'instructor', label: 'المدرب', type: 'text' },
+    { key: 'hours', label: 'الساعات', type: 'text' },
+    { key: 'image', label: 'اسم ملف الصورة', type: 'text' },
+    { key: 'formLink', label: 'رابط التسجيل', type: 'text' },
+    { key: 'tag', label: 'وسم الحالة', type: 'text' },
+    { key: 'tagClass', label: 'لون الوسم', type: 'select', options: ['tag-gold','tag-green','tag-red','tag-blue'] },
+    { key: 'tableDays', label: 'أيام الجدول', type: 'text' },
+    { key: 'tableStatus', label: 'حالة الجدول', type: 'text' }
+  ],
+  gallery: [
+    { key: 'title', label: 'العنوان', type: 'text' },
+    { key: 'image', label: 'اسم ملف الصورة', type: 'text' },
+    { key: 'size', label: 'الحجم (large/tall/فارغ)', type: 'text' }
+  ]
+};
+
+// --- Open Add/Edit ---
+function openAdd(type) {
+  editId = null;
+  const config = FIELD_CONFIG[type];
+  let html = `<h3>إضافة ${type === 'competitions' ? 'مسابقة' : type === 'events' ? 'فعالية' : type === 'courses' ? 'دورة' : 'صورة'}</h3>`;
+  config.forEach(f => {
+    if (f.type === 'select') {
+      html += `<div class="form-group"><label>${f.label}</label><select id="f-${f.key}">${f.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select></div>`;
+    } else if (f.type === 'textarea') {
+      html += `<div class="form-group"><label>${f.label}</label><textarea id="f-${f.key}"></textarea></div>`;
+    } else {
+      html += `<div class="form-group"><label>${f.label}</label><input type="text" id="f-${f.key}"></div>`;
+    }
+  });
+  html += `<div class="btn-row"><button class="save-btn" onclick="saveItem('${type}')">💾 حفظ</button><button class="cancel-btn" onclick="closeModal()">إلغاء</button></div>`;
+  _('modalContent').innerHTML = html;
+  _('modalOverlay').classList.add('open');
+}
+
+async function openEdit(type, id) {
+  editId = id;
+  const r = await fetch(API + '/api/data/' + type + '/' + id);
+  const item = await r.json();
+  if (!item || item.error) { notif('خطأ في تحميل البيانات', 'error'); return; }
+
+  const config = FIELD_CONFIG[type];
+  let html = `<h3>تعديل ${type === 'competitions' ? 'مسابقة' : type === 'events' ? 'فعالية' : type === 'courses' ? 'دورة' : 'صورة'}</h3>`;
+  config.forEach(f => {
+    const val = item[f.key] || '';
+    if (f.type === 'select') {
+      html += `<div class="form-group"><label>${f.label}</label><select id="f-${f.key}">${f.options.map(o => `<option value="${o}" ${o===val?'selected':''}>${o}</option>`).join('')}</select></div>`;
+    } else if (f.type === 'textarea') {
+      html += `<div class="form-group"><label>${f.label}</label><textarea id="f-${f.key}">${esc(val)}</textarea></div>`;
+    } else {
+      html += `<div class="form-group"><label>${f.label}</label><input type="text" id="f-${f.key}" value="${esc(val)}"></div>`;
+    }
+  });
+  html += `<div class="btn-row"><button class="save-btn" onclick="saveItem('${type}')">💾 حفظ</button><button class="cancel-btn" onclick="closeModal()">إلغاء</button></div>`;
+  _('modalContent').innerHTML = html;
+  _('modalOverlay').classList.add('open');
+}
+
+async function saveItem(type) {
+  const config = FIELD_CONFIG[type];
+  const data = {};
+  config.forEach(f => { data[f.key] = _('f-' + f.key).value; });
+
+  try {
+    const url = editId ? (API + '/api/data/' + type + '/' + editId) : (API + '/api/data/' + type);
+    const method = editId ? 'PUT' : 'POST';
+    const r = await fetch(url, {
+      method, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const res = await r.json();
+    if (res.error) { notif(res.error, 'error'); return; }
+    notif(editId ? 'تم التعديل بنجاح ✅' : 'تمت الإضافة بنجاح ✅', 'success');
+    closeModal();
+    loadData(type);
+    loadStats();
+  } catch(e) { notif('حدث خطأ', 'error'); }
+}
+
+async function deleteItem(type, id) {
+  if (!confirm('هل أنت متأكد من حذف هذا العنصر؟')) return;
+  try {
+    const r = await fetch(API + '/api/data/' + type + '/' + id, { method: 'DELETE' });
+    const res = await r.json();
+    if (res.error) { notif(res.error, 'error'); return; }
+    notif('تم الحذف ✅', 'success');
+    loadData(type);
+    loadStats();
+  } catch(e) { notif('حدث خطأ', 'error'); }
+}
+
+function closeModal() {
+  _('modalOverlay').classList.remove('open');
+}
+
+_('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+checkAuth();
+</script>
+</body>
+</html>

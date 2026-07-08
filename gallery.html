@@ -73,44 +73,7 @@
       <div class="line"></div>
       <p>صور من رحلتنا في نشر الخير والعلم</p>
     </div>
-    <div class="gallery-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
-      <div class="gallery-item large reveal" onclick="openLightbox('مسابقة القرآن الكريم')">
-        <img src="assets/gallery-quran.jpg" alt="مسابقة القرآن الكريم" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
-        <div class="overlay">مسابقة القرآن الكريم</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('ملتقى الشباب الأسبوعي')">
-        <img src="assets/gallery-meeting.jpg" alt="ملتقى الشباب" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
-        <div class="overlay">ملتقى الشباب</div>
-      </div>
-      <div class="gallery-item tall reveal reveal-delay-2" onclick="openLightbox('مخيم إحياء الشبابي')">
-        <img src="assets/gallery-camp.jpg" alt="مخيم إحياء" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
-        <div class="overlay">مخيم إحياء</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox('الدورات الصيفية')">
-        <img src="assets/gallery-courses.jpg" alt="الدورات الصيفية" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
-        <div class="overlay">الدورات الصيفية</div>
-      </div>
-      <div class="gallery-item reveal" onclick="openLightbox('ليالي رمضان')">
-        <img src="assets/gallery-ramadan.jpg" alt="ليالي رمضان" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
-        <div class="overlay">ليالي رمضان</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('حفل توزيع الجوائز')">
-        <img src="assets/gallery-awards.jpg" alt="حفل الجوائز" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
-        <div class="overlay">حفل الجوائز</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox('دورة التربية الإيمانية')">
-        <img src="assets/gallery-iman.jpg" alt="دورة التربية الإيمانية" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
-        <div class="overlay">دورة التربية الإيمانية</div>
-      </div>
-      <div class="gallery-item reveal" onclick="openLightbox('اليوم الرياضي')">
-        <img src="assets/gallery-sports.jpg" alt="اليوم الرياضي" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
-        <div class="overlay">اليوم الرياضي</div>
-      </div>
-      <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox('نادي الكتاب الإسلامي')">
-        <img src="assets/gallery-bookclub.jpg" alt="نادي الكتاب" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
-        <div class="overlay">نادي الكتاب</div>
-      </div>
-    </div>
+    <div class="gallery-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))" id="galleryGrid"></div>
   </div>
 </section>
 
@@ -179,19 +142,29 @@
 
 <script src="js/main.js"></script>
 <script>
-  function openLightbox(label) {
-    document.getElementById('lightboxContent').textContent = '🖼️';
-    document.getElementById('lightboxLabel').textContent = label;
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
-  });
+function openLightbox(label) {
+  document.getElementById('lightboxContent').textContent = '🖼️';
+  document.getElementById('lightboxLabel').textContent = label;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+fetch('/api/data/gallery').then(r=>r.json()).then(items=>{
+  const grid = document.getElementById('galleryGrid');
+  if(!items||!items.length)return;
+  grid.innerHTML = items.map((item,i)=>{
+    const sz = item.size ? ' '+item.size : '';
+    const d = i<3?' reveal-delay-'+i:'';
+    return `<div class="gallery-item${sz} reveal${d}" onclick="openLightbox('${esc(item.title)}')"><img src="assets/${item.image}" alt="${esc(item.title)}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"><div class="overlay">${esc(item.title)}</div></div>`;
+  }).join('');
+  document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('show');});
+});
+function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
 </script>
 </body>
 </html>
